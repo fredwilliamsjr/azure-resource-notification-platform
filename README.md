@@ -76,11 +76,3 @@ Simulate load:
 curl -X POST http://localhost:5000/api/simulate -H "Content-Type: application/json" -d '{"count":10000}'
 curl http://localhost:5000/api/metrics
 ```
-
-## Honest resume bullet after the code is pushed and running
-
-Built an Azure-style distributed pub/sub notification platform in C#/.NET with event ingestion APIs, subscription routing, async background workers, retry policies, dead-letter handling, health checks, metrics, Docker, and Terraform deployment scaffolding; simulated 10K+ resource events to measure throughput, latency, retries, failures, and delivery reliability.
-
-## Safer resume bullet if submitting before finishing deployment/load test
-
-Developing an Azure-style distributed pub/sub notification platform in C#/.NET with event ingestion APIs, subscription routing, retry/dead-letter handling, observability endpoints, Docker packaging, and Terraform deployment plans.
