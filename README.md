@@ -1,78 +1,31 @@
-# Azure Resource Event Notification Platform
+## Azure Resource Event Notification Platform
 
-A production-style C#/.NET event notification platform that simulates how cloud resource events are ingested, routed, retried, observed, and dead-lettered.
+Event-driven .NET platform modeling cloud infrastructure event ingestion, routing, retries, monitoring, and dead-letter processing.
 
-## What it does
+### Current Engineering
 
-Cloud resources publish events such as:
-
-```text
-VirtualMachine.Created
-StorageAccount.Updated
-Database.Deleted
-Deployment.Completed
-Resource.HealthChanged
-```
-
-Subscribers register interest in specific event types. The system accepts events through an API, routes them to matching subscribers, simulates delivery through webhook/API targets, retries failed deliveries, and moves exhausted failures to a dead-letter queue.
-
-## Tech stack
-
-- C# / ASP.NET Core Minimal API
-- Background worker service for async delivery
-- Retry and dead-letter handling
+- ASP.NET Core Web API
+- Event ingestion
+- Subscription-based routing
+- Asynchronous background processing
+- Retry handling
+- Dead-letter processing
 - Health checks
-- Metrics endpoint
+- Metrics endpoints
 - Docker
-- GitHub Actions CI skeleton
-- Terraform Azure Container Apps skeleton
+- GitHub Actions CI
+- Terraform infrastructure foundation
+- Architecture documentation
+- Reliability and security documentation
 
-## Quick start
+### Production Cloud Roadmap
 
-```bash
-dotnet restore
-dotnet run --project src/Arn.Api
-```
+- Azure Service Bus
+- Azure Container Apps
+- Azure Container Registry
+- Application Insights
+- Log Analytics
+- Full Terraform provisioning
+- Automated cloud deployment
 
-Swagger:
-
-```text
-http://localhost:5000/swagger
-```
-
-Health:
-
-```bash
-curl http://localhost:5000/health
-```
-
-## Example calls
-
-Create subscriber:
-
-```bash
-curl -X POST http://localhost:5000/api/subscriptions -H "Content-Type: application/json" -d '{
-  "subscriberName": "ops-dashboard",
-  "eventTypes": ["VirtualMachine.Created", "Resource.HealthChanged"],
-  "deliveryEndpoint": "https://example.com/webhook"
-}'
-```
-
-Publish event:
-
-```bash
-curl -X POST http://localhost:5000/api/resources/events -H "Content-Type: application/json" -d '{
-  "resourceId": "/subscriptions/123/resourceGroups/prod/providers/Microsoft.Compute/virtualMachines/vm-01",
-  "eventType": "VirtualMachine.Created",
-  "correlationId": "abc-123",
-  "timestamp": "2026-04-28T18:00:00Z",
-  "payload": {"status": "Running", "region": "eastus"}
-}'
-```
-
-Simulate load:
-
-```bash
-curl -X POST http://localhost:5000/api/simulate -H "Content-Type: application/json" -d '{"count":10000}'
-curl http://localhost:5000/api/metrics
-```
+[View Azure Resource Event Notification Platform](https://github.com/fredwilliamsjr/azure-resource-notification-platform)
